@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audi Information</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+        nav {
+            background-color: #343a40;
+            padding: 10px 0;
+        }
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+        nav li {
+            margin: 0 15px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 5px 10px;
+        }
+        nav a:hover {
+            color: #f8f9fa;
+            background-color: goldenrod;
+            border-radius: 4px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #cc0000;
+            border-bottom: 2px solid #cc0000;
+            padding-bottom: 10px;
+        }
+        .about-section {
+            background-color: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .about-section h2 {
+            color: #cc0000;
+            margin-top: 0;
+        }
+        .car-model {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            transition: transform 0.3s;
+        }
+        .car-model:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .car-info {
+            flex: 1;
+        }
+        .model-name {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #cc0000;
+        }
+        .price, .year, .km {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        .price {
+            color: #0066cc;
+            font-weight: bold;
+        }
+        .car-image {
+            width: 250px;
+            height: auto;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        .audi-logo {
+            width: 150px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+   
+    <nav>
+        <ul>
+          <li><a href="UpdateHome.html">Home</a></li>
+          <li><a href="browse.html">Brand</a></li>
+          <li><a href="Register1.html">Registration</a></li>
+          <li><a href="EndReciet.html">Buy</a></li>
+          <li><a href="Index.html">welcome</a></li>
+          <li><a href="Gallery.html">Gallery</a></li>
+          <li><a href="service .html">Services</a></li>
+          <li><a href="Contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    
+        <h1>Audi Models</h1>
+        
+        <div class="about-section">
+            <h2>About Audi</h2>
+            <p>Audi is a German luxury carmaker with a full line of sedans and crossovers, along with an unusual number of sporty performance models. The brand combines meticulously honed driving dynamics with extra-advanced in-cabin electronics — most famously the Virtual Cockpit, which replaces the conventional gauge cluster with a dazzling digital display.</p>
+            <p>You can choose to render normal analog gauges or a Google Maps satellite view, among other options. Audi's Quattro all-wheel-drive system has become legendary for its performance in all weather conditions, while the RS performance line pushes the boundaries of speed and handling.</p>
+        </div>
+        
+        <div class="car-model">
+            <img src="Audi1.jpeg" alt="Audi A3" class="car-image">
+            <div class="car-info">
+                <div class="model-name">Audi A3</div>
+                <div class="price">Price: $38,200</div>
+                <div class="year">Year: 2025</div>
+                <div class="km">Kilometers: 12,000 km</div>
+                <a href="EndReciet.html" class="buy-btn"> Buy</a>
+            </div>
+        </div>
+        
+        <div class="car-model">
+            <img src="Audi2.jpeg" alt="Audi A4 allroad" class="car-image">
+            <div class="car-info">
+                <div class="model-name">Audi A4 allroad</div>
+                <div class="price">Price: $47,600</div>
+                <div class="year">Year: 2025</div>
+                <div class="km">Kilometers: 9,500 km</div>
+                <a href="EndReciet.html" class="buy-btn"> Buy</a>
+            </div>
+        </div>
+        
+        <div class="car-model">
+            <img src="Audi3.jpeg" alt="Audi RS5" class="car-image">
+            <div class="car-info">
+                <div class="model-name">Audi RS5 Sportback</div>
+                <div class="price">Price: $75,900</div>
+                <div class="year">Year: 2024</div>
+                <div class="km">Kilometers: 6,800 km</div>
+                <a href="EndReciet.html" class="buy-btn"> Buy</a>
+            </div>
+        </div>
+    </div>
+    <div style="text-align: center; margin-top: 40px;">
+    <a href="EndReciet.html">
+        <button style="
+            background-color: #cc0000;
+            color: white;
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        " onmouseover="this.style.backgroundColor='#a30000'" onmouseout="this.style.backgroundColor='#cc0000'">
+            Buy
+        </button>
+    </a>
+</div>
+<footer>
+    &copy; <span id="year"></span> Suzuki Automotive Importer. All rights reserved.
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

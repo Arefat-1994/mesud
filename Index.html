@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Suzuki Automotive Importer - Welcome</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      margin: 0; 
+      padding: 0;
+       background: #f4f4f4; 
+      }
+    header { 
+      background-color: #003366;
+       color: white; 
+       padding: 20px; 
+       text-align: center; 
+      }
+    main { 
+      padding: 40px;
+       text-align: center; }
+    footer {
+       background-color: #222; 
+       color: #fff; 
+       text-align: center; 
+       padding: 15px; 
+       position: fixed; 
+       bottom: 0; width: 100%;
+       }
+    nav ul { 
+      list-style: none;
+       margin: 0; 
+       padding: 0;
+      background-color: #003366;
+      
+         overflow: hidden; 
+         display: flex;
+          justify-content: center; 
+        }
+    nav ul li {
+       margin: 0;
+       }
+    nav ul li a { 
+      display: block;
+       color: white; 
+       padding: 14px 20px;
+        text-decoration: none;
+       }
+    nav ul li a:hover { 
+      background-color: goldenrod; 
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><a href="UpdateHome.html">Home</a></li>
+      <li><a href="browse.html">Brand</a></li>
+      <li><a href="Register1.html">Registration</a></li>
+      <li><a href="EndReciet.html">Buy</a></li>
+      <li><a href="Index.html">welcome</a></li>
+      <li><a href="Gallery.html">Gallery</a></li>
+      <li><a href="service .html">Services</a></li>
+      <li><a href="Contact.html">Contact</a></li>
+    </ul>
+  </nav>
+  
+  <header>
+    <h1><b><I>Welcome to Suzuki Automotive Importer</I></b></h1>
+  </header>
+  
+    
+ <main>
+    <h2>Your trusted partner in importing Suzuki vehicles</h2>
+    <p>We deliver quality and affordable Suzuki cars to your doorstep.</p>
+    <p>Explore our services and car gallery!</p>
+  </main>
+  <footer>
+    &copy; <span id="year"></span> Suzuki Automotive Importer. All rights reserved.
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

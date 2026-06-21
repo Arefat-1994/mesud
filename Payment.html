@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title> Payment Method</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f8f8f8;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    form, .receipt {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px #ccc;
+      max-width: 600px;
+      margin: 20px auto;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    select, input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 15px;
+      background: teal;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: darkslategray;
+    }
+    .receipt {
+      display: none;
+    }
+    .qr-code {
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <h1 style="background-color: blue; color: aquamarine;"> Payment Method</h1>
+  <form id="paymentForm">
+    <label>Full Name</label>
+    <input type="text" id="fullName" required />
+
+    <label>Payment Method</label>
+    <select id="paymentMethod">
+      <option value="Cash">Cash</option>
+      <option value="ATM Card">ATM Card</option>
+    </select>
+
+    <label>Select Bank</label>
+    <select id="bank">
+      <option value="CBE">CBE</option>
+      <option value="Abisinyia">Abisinyia</option>
+      <option value="Awash">Awash</option>
+      <option value="Oromia">Oromia</option>
+      <option value="Telebirr">Telebirr</option>
+      <option value="Dashen">Dashen</option>
+      <option value="Nib">Nib</option>
+      <option value="Zemen">Zemen</option>
+      <option value="Hijra">Hijra</option>
+    </select>
+
+    <label>Select Car(s)</label>
+    <select id="car" multiple>
+      <option value="Toyota Corolla">Toyota Corolla</option>
+      <option value="Hyundai Elantra">Hyundai Elantra</option>
+      <option value="Suzuki Alto">Suzuki Alto</option>
+      <option value="Toyota Hilux">Toyota Hilux</option>
+      <option value="Daihatsu Terios">Daihatsu Terios</option>
+    </select>
+
+    <button type="submit">Buy</button>
+  </form>
+
+  <div class="receipt" id="receipt">
+    <h2>
+      <img src="showcase.jpg" style="vertical-align:middle;">
+      ABC Motors - Addis Ababa Branch
+    </h2>
+    <p><strong>Receipt #:</strong> <span id="receiptNumber"></span></p>
+    <p><strong>Customer:</strong> <span id="receiptCustomer"></span></p>
+    <p><strong>Date:</strong> <span id="receiptDate"></span></p>
+    <p><strong>Time:</strong> <span id="receiptTime"></span></p>
+    <p><strong>Car(s):</strong> <span id="receiptCars"></span></p>
+    <p><strong>Payment Method:</strong> <span id="receiptMethod"></span></p>
+    <p><strong>Bank:</strong> <span id="receiptBank"></span></p>
+    <p><strong>Total Amount:</strong> $<span id="receiptAmount"></span></p>
+    <p><strong>Discount:</strong> <span id="receiptDiscount"></span></p>
+    <p><strong>Final Amount:</strong> $<span id="finalAmount"></span></p>
+    <div class="qr-code">
+      <img id="qrCode" src="" alt="QR Code"/>
+    </div>
+    <button onclick="window.print()">Print</button>
+    <button onclick="downloadReceipt()">Download</button>
+  </div>
+
+  <script>
+    const form = document.getElementById('paymentForm');
+    const receiptDiv = document.getElementById('receipt');
+    const carsList = {
+      "Toyota Corolla": 20000,
+      "Hyundai Elantra": 22000,
+      "Suzuki Alto": 15000,
+      "Toyota Hilux": 35000,
+      "Daihatsu Terios": 18000
+    };
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('fullName').value;
+      const method = document.getElementById('paymentMethod').value;
+      const bank = document.getElementById('bank').value;
+      const cars = Array.from(document.getElementById('car').selectedOptions).map(opt => opt.value);
+
+      if (cars.length === 0) {
+        alert("Please select at least one car.");
+        return;
+      }
+
+      let totalAmount = cars.reduce((sum, car) => sum + carsList[car], 0);
+      let discount = 0;
+      if (cars.length >= 2) {
+        discount = totalAmount * 0.10;
+      }
+      let finalAmount = totalAmount - discount;
+
+      // fill receipt
+      document.getElementById('receiptNumber').textContent = "RCPT-" + Math.floor(Math.random() * 100000);
+      document.getElementById('receiptCustomer').textContent = name;
+      const date = new Date();
+      document.getElementById('receiptDate').textContent = date.toLocaleDateString();
+      document.getElementById('receiptTime').textContent = date.toLocaleTimeString();
+      document.getElementById('receiptCars').textContent = cars.join(", ");
+      document.getElementById('receiptMethod').textContent = method;
+      document.getElementById('receiptBank').textContent = bank;
+      document.getElementById('receiptAmount').textContent = totalAmount.toFixed(2);
+      document.getElementById('receiptDiscount').textContent = discount > 0 ? "$" + discount.toFixed(2) + " (10%)" : "0";
+      document.getElementById('finalAmount').textContent = finalAmount.toFixed(2);
+
+      // QR code (free api)
+      document.getElementById('qrCode').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=RCPT-${name}-${date.toISOString()}`;
+
+      receiptDiv.style.display = 'block';
+      window.scrollTo(0, receiptDiv.offsetTop);
+    });
+
+    function downloadReceipt() {
+      const element = receiptDiv.cloneNode(true);
+      element.style.display = 'block';
+      const blob = new Blob([element.outerHTML], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "receipt.html";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>

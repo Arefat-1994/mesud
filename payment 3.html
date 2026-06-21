@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment Method</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 20px;
+    }
+    h1,h2 {
+      text-align: center;
+    }
+    form, .receipt, .history {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px #ccc;
+      margin: 20px auto;
+      max-width: 600px;
+    }
+    label {
+      margin-top: 10px;
+      display: block;
+      font-weight: bold;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 15px;
+      background: teal;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+    button:hover { background: darkslategray; }
+    .qr-code { margin-top: 15px; }
+    .error { color: red; font-size: 0.9em; }
+    .history-item {
+      border-bottom: 1px solid #ddd;
+      padding: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Payment Method</h1>
+  <form id="paymentForm">
+    <label>Full Name <span class="error" id="nameError"></span></label>
+    <input type="text" id="fullName"/>
+
+    <label>Payment Method</label>
+    <select id="paymentMethod">
+      <option value="Cash">Cash</option>
+      <option value="ATM Card">ATM Card</option>
+      <option value="Digital Bank">Digital Bank</option>
+    </select>
+
+    <div id="bankDiv" style="display:none;">
+      <label>Select Bank</label>
+      <select id="bank">
+        <option>CBE</option>
+        <option>Abisinyia</option>
+        <option>Awash</option>
+        <option>Oromia</option>
+        <option>Telebirr</option>
+        <option>Dashen</option>
+        <option>Nib</option>
+        <option>Zemen</option>
+        <option>Hijra</option>
+      </select>
+    </div>
+
+    <label>Select Car</label>
+    <select id="car">
+      <option value="Audi A3 values $38200">Audi A3 values $38,200</option>
+      <option value="Audi A4 allroad values $47600">Audi A4 allroad values $47,600</option>
+      <option value="Audi RS5 Sportback values $75900">Audi RS5 Sportback values $75,900</option>
+      <option value="BMW3 values $43800">BMW3 values $43,800</option>
+      <option value="BMW X5 values $61600">BMW X5 values $61,600</option>
+      <option value="BMW M4 Competition values $78900">BMW M4 Competition values $78,900</option>
+      <option value="Chevrolet Silverado values $36800">Chevrolet Silverado values $36,800</option>
+      <option value="Chevrolet Corvette values $65900">Chevrolet Corvette values $65,900</option>
+      <option value="Chevrolet Equinox values $28600">Chevrolet Equinox values $28,600</option>
+      <option value="Ford F-50 values $34585">Ford F-50 values $34,585</option>
+      <option value="Ford Mustang GT values $43090">Ford Mustang GT values $43,090</option>
+      <option value="Ford Explorer ST values $52310">Ford Explorer ST values $52,310</option>
+      <option value="Hyundai Tucson values $27500">Hyundai Tucson values $27,500</option>
+      <option value="Hyundai Santa Fe values $34200">Hyundai Santa Fe values $34,200</option>
+      <option value="Hyundai Elantra values $22800">Hyundai Elantra values $22,800</option>
+      <option value="Nissan GT-R values $122990">Nissan GT-R values $122,990</option>
+      <option value="Nissan Rogue values $29110">Nissan Rogue values $29,110</option>
+      <option value="Nissan Frontier values $31190">Nissan Frontier values $31,190</option>
+      <option value="Toyota Corolla values $22000">Toyota Corolla values $22,000</option>
+      <option value="Toyota Hilux values $35500">Toyota Hilux values $35,500</option>
+      <option value="Toyota Land Cruiser values $85000">Toyota Land Cruiser values $85,000</option>
+    </select>
+
+    <button type="submit">Buy</button>
+  </form>
+
+  <div class="receipt" id="receipt"></div>
+
+  <div class="history" id="history">
+    <h2>Past Receipts</h2>
+    <div id="historyList"></div>
+  </div>
+
+  <script>
+    const paymentMethod = document.getElementById("paymentMethod");
+    const bankDiv = document.getElementById("bankDiv");
+
+    paymentMethod.addEventListener("change", function() {
+      if (paymentMethod.value === "Digital Bank") {
+        bankDiv.style.display = "block";
+      } else {
+        bankDiv.style.display = "none";
+      }
+    });
+
+    function updateHistory() {
+      const historyList = document.getElementById("historyList");
+      historyList.innerHTML = "";
+      const stored = JSON.parse(localStorage.getItem("receipts") || "[]");
+      stored.forEach(r => {
+        const div = document.createElement("div");
+        div.className = "history-item";
+        div.innerHTML = `
+          <strong>${r.customer}</strong> bought <em>${r.car}</em> on ${r.date} 
+          <br>Final Amount: $${r.finalAmount}
+        `;
+        historyList.appendChild(div);
+      });
+    }
+
+    updateHistory();
+
+    document.getElementById("paymentForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("fullName").value.trim();
+      if (!name) {
+        document.getElementById("nameError").textContent = "Full name is required";
+        return;
+      }
+      document.getElementById("nameError").textContent = "";
+
+      const method = paymentMethod.value;
+      const bank = document.getElementById("bank").value;
+      const car = document.getElementById("car").value;
+
+      // extract price from string
+      const priceMatch = car.match(/\$(\d+(?:,\d+)*)/);
+      let carPrice = 0;
+      if (priceMatch) {
+        carPrice = parseFloat(priceMatch[1].replace(/,/g,""));
+      }
+
+      let total = carPrice;
+      const VAT = total * 0.15;
+      let discount = 0;
+      if (total > 40000) {
+        discount = total * 0.01;
+      }
+      let finalAmount = total + VAT - discount;
+      let netValue = total - discount;
+
+      const receiptNumber = `RCPT-${Math.floor(Math.random()*100000)}`;
+      const date = new Date();
+
+      const receiptHTML = `
+        <h2>SUZUKI AUTOMOTIVE - Addis Ababa Branch</h2>
+        <p><strong>Receipt No:</strong> ${receiptNumber}</p>
+        <p><strong>Customer:</strong> ${name}</p>
+        <p><strong>Date:</strong> ${date.toLocaleDateString()} ${date.toLocaleTimeString()}</p>
+        <p><strong>Car:</strong> ${car}</p>
+        <p><strong>Price:</strong> $${carPrice.toFixed(2)}</p>
+        <p><strong>Payment Method:</strong> ${method}${method==="Digital Bank" ? " ("+bank+")" : ""}</p>
+        <p><strong>Total:</strong> $${total.toFixed(2)}</p>
+        <p><strong>VAT (15%):</strong> $${VAT.toFixed(2)}</p>
+        <p><strong>Discount:</strong> $${discount.toFixed(2)}</p>
+        <p><strong>Final Amount to Pay:</strong> $${finalAmount.toFixed(2)}</p>
+        <p><strong>Net Value (Organization):</strong> $${netValue.toFixed(2)}</p>
+        <div class="qr-code">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${receiptNumber}" />
+        </div>
+        <button onclick="window.print()">Print</button>
+      `;
+
+      document.getElementById("receipt").innerHTML = receiptHTML;
+      document.getElementById("receipt").style.display = "block";
+
+      // store to localStorage
+      const storeObj = {
+        customer: name,
+        car,
+        method,
+        bank: method==="Digital Bank"?bank:"N/A",
+        total: total.toFixed(2),
+        vat: VAT.toFixed(2),
+        discount: discount.toFixed(2),
+        finalAmount: finalAmount.toFixed(2),
+        netValue: netValue.toFixed(2),
+        date: date.toLocaleString(),
+        receiptNumber
+      };
+      const stored = JSON.parse(localStorage.getItem("receipts") || "[]");
+      stored.push(storeObj);
+      localStorage.setItem("receipts", JSON.stringify(stored));
+
+      updateHistory();
+    });
+  </script>
+</body>
+</html>
+</html>

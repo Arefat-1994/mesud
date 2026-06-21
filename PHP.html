@@ -1,0 +1,56 @@
+<?php
+// this is a starter - you will need to connect to MySQL later
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $name = $_POST['fullName'];
+    $method = $_POST['paymentMethod'];
+    $bank = $_POST['bank'];
+    $cars = $_POST['cars'];
+    $total = $_POST['total'];
+    $discount = $_POST['discount'];
+    $finalAmount = $_POST['finalAmount'];
+
+    // here you would insert into a real database
+    // e.g.
+    /*
+    $conn = new mysqli('localhost','root','','mydb');
+    $stmt = $conn->prepare("INSERT INTO receipts (...) VALUES (....)");
+    */
+    echo "Payment successful for $name. You selected $method through $bank for $finalAmount USD.";
+    exit;
+}
+?>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Car Payment - Phase 3 (PHP)</title>
+</head>
+<body>
+  <h1>Car Payment Backend Simulation</h1>
+  <form method="POST">
+    <label>Full Name</label>
+    <input name="fullName" required>
+    <br><br>
+    <label>Payment Method</label>
+    <select name="paymentMethod">
+      <option>Cash</option>
+      <option>ATM Card</option>
+    </select>
+    <br><br>
+    <label>Bank</label>
+    <select name="bank">
+      <option>CBE</option>
+      <option>Dashen</option>
+      <option>Hijra</option>
+      <!-- others -->
+    </select>
+    <br><br>
+    <label>Car</label>
+    <input name="cars" value="Toyota Corolla">
+    <br><br>
+    <input name="total" type="hidden" value="20000">
+    <input name="discount" type="hidden" value="0">
+    <input name="finalAmount" type="hidden" value="20000">
+    <button type="submit">Process Payment</button>
+  </form>
+</body>
+</html>

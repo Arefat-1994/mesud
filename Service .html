@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Services - Suzuki Automotive Importer</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0;
+       padding: 0; 
+       background: #f4f4f4;
+       }
+    header { background-color: #003366;
+       color: white;
+        text-align: center; 
+        padding: 20px;
+       }
+    main {
+       padding: 20px;
+       }
+    .services { 
+      max-width: 800px;
+       margin: auto; 
+      }
+    .services ul {
+       list-style: disc; 
+       padding-left: 20px;
+       }
+    footer { background-color: #222;
+       color: #fff; 
+       text-align: center;
+        padding: 15px; 
+        position: fixed; 
+        bottom: 0; 
+        width: 100%; 
+      }
+    nav ul {
+       list-style: none;
+        margin: 0; 
+        padding: 0; 
+        background-color: #003366;
+         display: flex; 
+         justify-content: center;
+         }
+    nav ul li a { 
+      color: white; 
+      padding: 14px 20px; 
+      display: block;
+       text-decoration: none; }
+    nav ul li a:hover { 
+      background-color: greenyellow; 
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><a href="UpdateHome.html">Home</a></li>
+      <li><a href="browse.html">Brand</a></li>
+      <li><a href="Register1.html">Registration</a></li>
+      <li><a href="EndReciet.html">Buy</a></li>
+      <li><a href="Index.html">welcome</a></li>
+      <li><a href="Gallery.html">Gallery</a></li>
+      <li><a href="service .html">Services</a></li>
+      <li><a href="Contact.html">Contact</a></li>
+    </ul>
+  </nav>
+  <header>
+    <h1>Our Services</h1>
+  </header>
+  <main>
+    <section class="services">
+      <h2>What We Offer</h2>
+      <ul>
+        <li>Importing brand-new and used Suzuki cars</li>
+        <li>Custom car order services</li>
+        <li>Spare parts supply and delivery</li>
+        <li>After-sales support & maintenance</li>
+        <li>Consultancy for vehicle registration and logistics</li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    &copy; <span id="year"></span> Suzuki Automotive Importer. All rights reserved.
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

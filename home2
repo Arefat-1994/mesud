@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Suzuki Automotive Importer</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <style>
+    :root {
+      --primary: #28a745;
+      
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa, #e4e7eb);
+      min-height: 100vh;
+      padding-bottom: 80px;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(to right, #d32f2f, #b71c1c);
+      color: antiquewhite;
+      text-align: center;
+      padding: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    header img {
+      vertical-align: middle;
+      border-radius: 50%;
+      margin-right: 0.5rem;
+    }
+
+    .nav-container {
+      background: var(--accent);
+    }
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 1rem;
+    }
+    .logo-text {
+      font-weight: bold;
+      color: white;
+    }
+    .menu-toggle {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: none;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      list-style: none;
+      padding: 0.5rem 0;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      
+    }
+    nav a:hover {
+      background: var(--dark);
+    }
+
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      left: -280px;
+      width: 250px;
+      height: 100%;
+      background: var(--dark);
+      color: white;
+      transition: left 0.3s ease;
+      z-index: 1100;
+    }
+    .mobile-menu.active {
+      left: 0;
+    }
+    .mobile-menu-header {
+      display: flex;
+      justify-content: space-between;
+      padding: 1rem;
+      background: #222;
+    }
+    .close-menu {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .mobile-nav ul {
+      display: flex;
+      flex-direction: column;
+      padding: 1rem;
+      list-style: none;
+    }
+    .mobile-nav a {
+      padding: 0.5rem;
+      display: block;
+      color: white;
+      text-decoration: none;
+    }
+    .mobile-nav a:hover {
+      background: var(--accent);
+    }
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      z-index: 1000;
+    }
+    .overlay.active {
+      display: block;
+    }
+
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 4rem 1rem;
+    }
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      max-width: 600px;
+      margin: auto;
+      font-size: 1.2rem;
+    }
+    .hero-highlight {
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      padding: 2rem 1rem;
+      gap: 1rem;
+    }
+    .feature {
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      flex: 1;
+      min-width: 250px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .faq-container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+    .faq-item {
+      margin-bottom: 1rem;
+      background: var(--primary);
+      color: white;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .faq-question {
+      cursor: pointer;
+      padding: 1rem;
+      font-weight: bold;
+      background: #1976D2;
+    }
+    .faq-answer {
+      padding: 1rem;
+      display: none;
+      background: #0D47A1;
+    }
+    .faq-answer.show {
+      display: block;
+    }
+
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      position: relative;
+    }
+
+    @media(max-width:768px){
+      .menu-toggle { display: block; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>
+      <img src="Grz.jpg" alt="Suzuki Logo" width="30" height="30">
+      Suzuki Automotive Importer
+    </h1>
+  </header>
+
+  <div class="nav-container">
+    <div class="top-nav">
+      <div class="logo-text">Suzuki Automotive</div>
+      <button class="menu-toggle" aria-label="Open menu" id="menuToggle"><i class="fas fa-bars"></i></button>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="UpdateHome.html">Home</a></li>
+        <li><a href="browse.html">Brand</a></li>
+        <li><a href="Register1.html">Registration</a></li>
+        <li><a href="EndReciet.html">Buy</a></li>
+        <li><a href="Index.html">Welcome</a></li>
+        <li><a href="Gallery.html">Gallery</a></li>
+        <li><a href="service.html">Services</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <h3>Suzuki Automotive</h3>
+      <button class="close-menu" aria-label="Close menu" id="closeMenu"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="mobile-nav">
+      <ul>
+        <li><a href="UpdateHome.html">Home</a></li>
+        <li><a href="browse.html">Brand</a></li>
+        <li><a href="Register1.html">Registration</a></li>
+        <li><a href="EndReciet.html">Buy</a></li>
+        <li><a href="Index.html">Welcome</a></li>
+        <li><a href="Gallery.html">Gallery</a></li>
+        <li><a href="service.html">Services</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="overlay" id="overlay"></div>
+
+  <section class="hero">
+    <h2>Let's Find The Car That You Love</h2>
+    <p>Browse through a wide selection of vehicles to find the one that suits you best.</p>
+    <p class="hero-highlight">Let's Together make life easy!!!</p>
+  </section>
+
+  <section class="features">
+    <div class="feature">
+      <div class="brand-icons">
+        <!-- brand images -->
+      </div>
+      <h4>Wide Selection</h4>
+      <p>Choose from many brands and models.</p>
+    </div>
+    <div class="feature" style="background: var(--primary); color:white;">
+      <i class="fas fa-shield-alt fa-2x"></i>
+      <h4>Secure Transaction</h4>
+      <p>Safe and secure deals.</p>
+    </div>
+    <div class="feature" style="background: var(--primary); color:white;">
+      <i class="fas fa-user-friends fa-2x"></i>
+      <h4>User Friendly</h4>
+      <p>Easy to use interface.</p>
+    </div>
+  </section>
+
+  <section class="faq-container">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <div class="faq-question">How can I buy a car from Suzuki?</div>
+      <div class="faq-answer">We guide you through buying and shipping worldwide.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">What car can I get with a small budget?</div>
+      <div class="faq-answer">Toyota, Nissan and other affordable brands are available.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">How can I pay?</div>
+      <div class="faq-answer">Bank wire transfer or PayPal in selected countries.</div>
+    </div>
+  </section>
+
+   <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const toggle = document.getElementById("menuToggle");
+      const closeBtn = document.getElementById("closeMenu");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const overlay = document.getElementById("overlay");
+
+      toggle.addEventListener("click", () => {
+        mobileMenu.classList.add("active");
+        overlay.classList.add("active");
+      });
+      closeBtn.addEventListener("click", () => {
+        mobileMenu.classList.remove("active");
+        overlay.classList.remove("active");
+      });
+      overlay.addEventListener("click", () => {
+        mobileMenu.classList.remove("active");
+        overlay.classList.remove("active");
+      });
+
+      document.querySelectorAll(".faq-question").forEach(q => {
+        q.addEventListener("click", () => {
+          q.classList.toggle("active");
+          const answer = q.nextElementSibling;
+          answer.classList.toggle("show");
+        });
+      });
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>

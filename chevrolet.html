@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chevrolet Information</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+        nav {
+            background-color: #343a40;
+            padding: 10px 0;
+        }
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+        nav li {
+            margin: 0 15px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 5px 10px;
+        }
+        nav a:hover {
+            color: #f8f9fa;
+            background-color: red;
+            border-radius: 4px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #003da5;
+            border-bottom: 2px solid #e4002b;
+            padding-bottom: 10px;
+        }
+        .about-section {
+            background-color: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .about-section h2 {
+            color: #003da5;
+            margin-top: 0;
+        }
+        .car-model {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        .car-info {
+            flex: 1;
+        }
+        .model-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #003da5;
+        }
+        .price, .year, .km {
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+        .price {
+            color: #e4002b;
+            font-weight: bold;
+        }
+        .car-image {
+            width: 250px;
+            height: auto;
+            border-radius: 8px;
+        }
+        .chevy-logo {
+            width: 150px;
+            margin-bottom: 20px;
+        }
+        .badge {
+            background-color: #e4002b;
+            color: blue;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+  
+    <nav>
+        <ul>
+          <li><a href="UpdateHome.html">Home</a></li>
+          <li><a href="browse.html">Brand</a></li>
+          <li><a href="Register1.html">Registration</a></li>
+          <li><a href="EndReciet.html">Buy</a></li>
+          <li><a href="Index.html">welcome</a></li>
+          <li><a href="Gallery.html">Gallery</a></li>
+          <li><a href="service .html">Services</a></li>
+          <li><a href="Contact.html">Contact</a></li>
+        </ul>
+      </nav>
+   
+      
+        <h1>Chevrolet Vehicles</h1>
+        
+        <div class="about-section">
+            <h2>About Chevrolet</h2>
+            <p>Named for a famous French racing driver, Chevrolet has always been a quintessentially American brand. For more than a century it has sold cars and trucks known for their solid value.</p>
+            <p>Chevrolet offers legendary vehicles like the Corvette sports car and Silverado pickup truck, along with popular SUVs including the Tahoe, Suburban, and Equinox. The brand has adapted to market trends by expanding its crossover lineup while reducing sedan offerings.</p>
+        </div>
+        
+        <div class="car-model">
+            <img src="chevrolet1.jpeg" alt="Chevrolet Silverado" class="car-image">
+            <div class="car-info">
+                <div class="model-name">Chevrolet Silverado</div>
+                <div class="price">Price: $36,800</div>
+                <div class="year">Year: 2024</div>
+                <div class="km">Kilometers: 18,500 km</div>
+                <a href="EndReciet.html" class="buy-btn"> Buy</a>
+            </div>
+        </div>
+        
+        <div class="car-model">
+            <img src="Chevrolet2.jpeg" alt="Chevrolet Corvette" class="car-image">
+            <div class="car-info">
+                <div class="model-name">Chevrolet Corvette</div>
+                <div class="price">Price: $65,900</div>
+                <div class="year">Year: 2024</div>
+                <div class="km">Kilometers: 6,200 km</div>
+                <a href="EndReciet.html" class="buy-btn"> Buy</a>
+            </div>
+        </div>
+        
+        <div class="car-model">
+            <img src="Chevrolet3.jpeg" alt="Chevrolet Equinox" class="car-image">
+            <div class="car-info">
+                <div class="model-name">Chevrolet Equinox</div>
+                <div class="price">Price: $28,600</div>
+                <div class="year">Year: 2025</div>
+                <div class="km">Kilometers: 9,800 km</div>
+                <a href="EndReciet.html" class="buy-btn"> Buy</a>
+            </div>
+        </div>
+    </div>
+    <div style="text-align: center; margin-top: 40px;">
+        <a href="EndReciet.html">
+            <button style="
+                background-color: grey;
+                color: white;
+                padding: 15px 30px;
+                font-size: 18px;
+                border: none;
+                border-radius: 8px;
+                cursor: pointer;
+                transition: background-color 0.3s;
+            " onmouseover="this.style.backgroundColor='#a30000'" onmouseout="this.style.backgroundColor='#cc0000'">
+                Buy
+            </button>
+        </a>
+    </div>
+    <footer>
+        &copy; <span id="year"></span> Suzuki Automotive Importer. All rights reserved.
+      </footer>
+      <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+      </script>
+</body>
+</html>

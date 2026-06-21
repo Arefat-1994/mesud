@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Suzuki Automotive Importer</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <style>
+    :root {
+      --primary: #28a745;
+      --secondary: goldenrod;
+      --dark: #343a40;
+      --light: #f8f9fa;
+    }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      background-color: var(--light);
+      color: #333;
+    }
+    header {
+      background-color: red;
+      color: antiquewhite;
+      padding: 1rem;
+      text-align: center;
+    }
+    header img {
+      vertical-align: middle;
+      margin-right: 0.5rem;
+    }
+    /* Navigation Styles */
+    nav {
+      background-color: var(--secondary);
+      position: relative;
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.5rem 1rem;
+    }
+    .nav-logo {
+      font-weight: bold;
+      color: white;
+      font-size: 1.2rem;
+    }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links li {
+      margin: 0 10px;
+    }
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 5px 10px;
+      border-radius: 4px;
+    }
+    .nav-links a:hover {
+      background-color: var(--dark);
+    }
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background-color: var(--secondary);
+        position: absolute;
+        top: 60px;
+        left: 0;
+      }
+      .nav-links.show {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+      }
+    }
+    .hero {
+      background-color: #e9ecef;
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+    .hero h2 {
+      color: var(--primary);
+      margin: 1rem 0;
+    }
+    .hero img {
+      max-width: 100%;
+      height: auto;
+    }
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      padding: 2rem 1rem;
+      gap: 1rem;
+    }
+    .feature {
+      background: white;
+      flex: 1 1 250px;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    footer {
+      background-color: gray;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+    /* FAQ Section */
+    .faq-container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+    .faq-container h2 {
+      text-align: center;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+    details {
+      background-color: #007bff;
+      color: white;
+      border-radius: 5px;
+      margin-bottom: 1rem;
+      padding: 1rem;
+    }
+    details summary {
+      cursor: pointer;
+      font-weight: bold;
+    }
+    details[open] summary {
+      color: #ffc107;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>
+      <img src="Grz.jpg" width="20" height="20" alt="Suzuki Automotive Importer">
+      <i><b>Suzuki Automotive Importer</b></i>
+    </h1>
+  </header>
+
+  <nav>
+    <div class="nav-container">
+      <div class="nav-logo">Menu</div>
+      <button class="menu-toggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+      <ul class="nav-links">
+        <li><a href="UpdateHome.html">Home</a></li>
+        <li><a href="browse.html">Brand</a></li>
+        <li><a href="Register1.html">Registration</a></li>
+        <li><a href="EndReciet.html">Buy</a></li>
+        <li><a href="Index.html">Welcome</a></li>
+        <li><a href="Gallery.html">Gallery</a></li>
+        <li><a href="service.html">Services</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h2>Let's Find The Car That You Love</h2>
+    <img src="Ford3.jpeg" alt="Featured car">
+    <p>Browse through a wide selection of vehicles to find the one that suits you best.</p>
+    <p>Let's Together make life easy!!!</p>
+  </section>
+
+  <section class="features">
+    <div class="feature">
+      <h4>Wide Selection</h4>
+      <p>Choose from a variety of brands and models.</p>
+      <div>
+        <a href="chevrolet.html"><img src="Chevrolet1.jpeg" width="50" alt="Chevrolet"></a>
+        <img src="Bmw2.jpeg" width="50" alt="BMW">
+        <a href="Hyundai.html"><img src="Hyundai3.jpeg" width="50" alt="Hyundai"></a>
+        <img src="Ford2.jpeg" width="50" alt="Ford">
+        <a href="Audi.html"><img src="Audi1.jpeg" width="50" alt="Audi"></a>
+        <a href="toyota.html"><img src="Toyota2.jpeg" width="40" alt="Toyota"></a>
+      </div>
+    </div>
+    <div class="feature" style="background-color: var(--primary); color: white;">
+      <h4>Secure Transaction</h4>
+      <p>Safe and secure communication between buyers and sellers.</p>
+    </div>
+    <div class="feature" style="background-color: var(--primary); color: white;">
+      <h4>User Friendly</h4>
+      <p>Easy-to-use interface for seamless browsing and purchasing.</p>
+    </div>
+  </section>
+
+  <section class="faq-container">
+    <h2>Frequently Asked Questions</h2>
+    <details>
+      <summary>How can I buy a car from Suzuki Automotive Importer?</summary>
+      <p>We assist you with purchase, shipping, and delivery processes.</p>
+    </details>
+    <details>
+      <summary>What car can I get on a small budget?</summary>
+      <p>We offer many affordable cars, including Toyota and Nissan models.</p>
+    </details>
+    <details>
+      <summary>How can I pay?</summary>
+      <p>Generally by bank transfer, but we also accept PayPal in some countries.</p>
+    </details>
+  </section>
+
+  <footer>
+    &copy; <span id="year"></span> Suzuki Automotive Importer. All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("show");
+    });
+  </script>
+</body>
+</html>

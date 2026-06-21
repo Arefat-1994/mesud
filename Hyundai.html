@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyundai Information</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+        nav {
+            background-color: #343a40;
+            padding: 10px 0;
+        }
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+        nav li {
+            margin: 0 15px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 5px 10px;
+        }
+        nav a:hover {
+            color: #f8f9fa;
+            background-color: green;
+            border-radius: 4px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #002c5f;
+            border-bottom: 2px solid #002c5f;
+            padding-bottom: 10px;
+        }
+        .about-section {
+            background-color: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .about-section h2 {
+            color: #002c5f;
+            margin-top: 0;
+        }
+        .car-model {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        .car-info {
+            flex: 1;
+        }
+        .model-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #002c5f;
+        }
+        .price, .year, .km {
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+        .price {
+            color: #c3002f;
+            font-weight: bold;
+        }
+        .car-image {
+            width: 250px;
+            height: auto;
+            border-radius: 8px;
+        }
+        .hyundai-logo {
+            width: 150px;
+            margin-bottom: 20px;
+        }
+        .badge {
+            background-color: #002c5f;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+  
+    <nav>
+        <ul>
+          <li><a href="UpdateHome.html">Home</a></li>
+          <li><a href="browse.html">Brand</a></li>
+          <li><a href="Register1.html">Registration</a></li>
+          <li><a href="EndReciet.html">Buy</a></li>
+          <li><a href="Index.html">welcome</a></li>
+          <li><a href="Gallery.html">Gallery</a></li>
+          <li><a href="service .html">Services</a></li>
+          <li><a href="Contact.html">Contact</a></li>
+        </ul>
+      </nav>
+   
+     
+        <h1>Hyundai Vehicles</h1>
+        
+        <div class="about-section">
+            <h2>About Hyundai</h2>
+            <p>Hyundai Motor Company dates back to 1967 when it was founded to produce cars in Korea in cooperation with Ford. It wasn't until 1986 that Hyundai began selling cars in the United States, initially dependent on others for powertrain engineering.</p>
+            <p>After early quality problems, Hyundai reinvented itself to become one of the world's highest-quality automakers. The brand has established a well-regarded design operation in California, creating vehicles that appeal to American tastes while maintaining excellent value.</p>
+        </div>
+        
+        <div class="car-model">
+            <img src="Hyundai1.jpeg" alt="Hyundai Tucson" class="car-image">
+            <div class="car-info">
+                <div class="model-name">Hyundai Tucson </div>
+                <div class="price">Price: $27,500</div>
+                <div class="year">Year: 2024</div>
+                <div class="km">Kilometers: 12,300 km</div>
+                <a href="EndReciet.html" class="buy-btn"> Buy</a>
+            </div>
+        </div>
+        
+        <div class="car-model">
+            <img src="Hyundai2.jpeg" alt="Hyundai Santa Fe" class="car-image">
+            <div class="car-info">
+                <div class="model-name">Hyundai Santa Fe</div>
+                <div class="price">Price: $34,200</div>
+                <div class="year">Year: 2023</div>
+                <div class="km">Kilometers: 18,700 km</div>
+                <a href="EndReciet.html" class="buy-btn"> Buy</a>
+            </div>
+        </div>
+        
+        <div class="car-model">
+            <img src="Hyundai3.jpeg" alt="Hyundai Elantra" class="car-image">
+            <div class="car-info">
+                <div class="model-name">Hyundai Elantra</div>
+                <div class="price">Price: $22,800</div>
+                <div class="year">Year: 2025</div>
+                <div class="km">Kilometers: 5,400 km</div>
+                <a href="EndReciet.html" class="buy-btn"> Buy</a>
+            </div>
+        </div>
+    </div>
+    <div style="text-align: center; margin-top: 40px;">
+        <a href="EndReciet.html">
+            <button style="
+                background-color: blueviolet;
+                color: white;
+                padding: 15px 30px;
+                font-size: 18px;
+                border: none;
+                border-radius: 8px;
+                cursor: pointer;
+                transition: background-color 0.3s;
+            " onmouseover="this.style.backgroundColor='#a30000'" onmouseout="this.style.backgroundColor='#cc0000'">
+                Buy
+            </button>
+        </a>
+    </div>
+    <footer>
+        &copy; <span id="year"></span> Suzuki Automotive Importer. All rights reserved.
+      </footer>
+      <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+      </script>
+</body>
+</html>

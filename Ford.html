@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ford Information</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+        nav {
+            background-color: #343a40;
+            padding: 10px 0;
+        }
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+        nav li {
+            margin: 0 15px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 5px 10px;
+        }
+        nav a:hover {
+            color: #f8f9fa;
+            background-color: greenyellow;
+            border-radius: 4px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #1c3967;
+            border-bottom: 2px solid #1c3967;
+            padding-bottom: 10px;
+        }
+        .about-section {
+            background-color: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .about-section h2 {
+            color: #1c3967;
+            margin-top: 0;
+        }
+        .car-model {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            transition: transform 0.3s;
+        }
+        .car-model:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .car-info {
+            flex: 1;
+        }
+        .model-name {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #1c3967;
+        }
+        .price, .year, .km {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        .price {
+            color: #e31837;
+            font-weight: bold;
+        }
+        .car-image {
+            width: 250px;
+            height: auto;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        .ford-logo {
+            width: 150px;
+            margin-bottom: 20px;
+        }
+        .truck-badge {
+            background-color: #e31837;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+  
+    <nav>
+        <ul>
+          <li><a href="UpdateHome.html">Home</a></li>
+          <li><a href="browse.html">Brand</a></li>
+          <li><a href="Register1.html">Registration</a></li>
+          <li><a href="EndReciet.html">Buy</a></li>
+          <li><a href="Index.html">welcome</a></li>
+          <li><a href="Gallery.html">Gallery</a></li>
+          <li><a href="service .html">Services</a></li>
+          <li><a href="Contact.html">Contact</a></li>
+        </ul>
+      </nav>
+   
+      
+        <h1>Ford Vehicles</h1>
+        
+        <div class="about-section">
+            <h2>About Ford</h2>
+            <p>Ford became an American icon with the 1908 Model T — credited with bringing the automobile to the masses. The Model T was basic and famously one-size-fits-all, but it was affordable, functional, and durable.</p>
+            <p>Today, Ford focuses on its wide selection of hot-selling crossovers, SUVs, and pickup trucks. The brand offers just two passenger cars — the Fusion mid-size sedan and Mustang two-door performance car — and all of its current vehicles start above $20,000. Ford's F-Series trucks have been America's best-selling vehicles for decades, known for their rugged capability and innovative features.</p>
+        </div>
+        
+        <div class="car-model">
+            <img src="Ford1.jpeg" alt="Ford F-150" class="car-image">
+            <div class="car-info">
+                <div class="model-name">Ford F-150</div>
+                <div class="price">Price: $34,585</div>
+                <div class="year">Year: 2024</div>
+                <div class="km">Kilometers: 22,000 km</div>
+                <a href="EndReciet.html" class="buy-btn"> Buy</a>
+            </div>
+        </div>
+        
+        <div class="car-model">
+            <img src="Ford2.jpeg" alt="Ford Mustang" class="car-image">
+            <div class="car-info">
+                <div class="model-name">Ford Mustang GT</div>
+                <div class="price">Price: $43,090</div>
+                <div class="year">Year: 2023</div>
+                <div class="km">Kilometers: 15,300 km</div>
+                <a href="EndReciet.html" class="buy-btn"> Buy</a>
+            </div>
+        </div>
+        
+        <div class="car-model">
+            <img src="Ford3.jpeg" alt="Ford Explorer" class="car-image">
+            <div class="car-info">
+                <div class="model-name">Ford Explorer ST</div>
+                <div class="price">Price: $52,310</div>
+                <div class="year">Year: 2025</div>
+                <div class="km">Kilometers: 8,700 km</div>
+                <a href="EndReciet.html" class="buy-btn"> Buy</a>
+            </div>
+        </div>
+    </div>
+    <div style="text-align: center; margin-top: 40px;">
+        <a href="EndReciet.html">
+            <button style="
+                background-color: wheat;
+                color: white;
+                padding: 15px 30px;
+                font-size: 18px;
+                border: none;
+                border-radius: 8px;
+                cursor: pointer;
+                transition: background-color 0.3s;
+            " onmouseover="this.style.backgroundColor='#a30000'" onmouseout="this.style.backgroundColor='#cc0000'">
+                Buy
+            </button>
+        </a>
+    </div>
+    <footer>
+        &copy; <span id="year"></span> Suzuki Automotive Importer. All rights reserved.
+      </footer>
+      <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+      </script>
+</body>
+</html>
